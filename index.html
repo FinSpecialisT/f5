@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSpecialisT Store</title>
+
+<style>
+    body{margin:0;font-family:Arial;background:#111;color:white;}
+    header{
+        background:#000;padding:12px;
+        display:flex;justify-content:space-between;align-items:center;
+        font-size:17px;
+    }
+
+    .page{display:none;padding:15px;}
+    .active{display:block;}
+
+    /* Logo */
+    .logo{
+        width:110px;height:110px;border-radius:50%;
+        display:block;margin:15px auto 10px auto;
+    }
+
+    /* tombol kecil */
+    .menu-btn{
+        background:#1e40af;color:white;
+        padding:10px;border:none;border-radius:10px;
+        text-align:center;font-size:14px;
+        transition:0.15s;cursor:pointer;
+    }
+    .menu-btn:hover{transform:scale(1.03);background:#2563eb;}
+    .menu-btn:active{transform:scale(0.97);}
+
+    /* grid home lebih banyak tombol */
+    .home-grid{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:10px;
+        padding:10px 0;
+    }
+
+    /* produk */
+    .item{
+        background:#1b1b1b;border:1px solid #333;border-radius:10px;
+        padding:8px;text-align:center;
+        transition:0.15s;
+    }
+    .item:hover{transform:scale(1.03);}
+    .item img{width:100%;border-radius:8px;}
+
+    /* select */
+    select{
+        width:100%;padding:6px;margin-top:5px;
+        border-radius:6px;border:none;background:#222;color:white;
+    }
+
+    /* keranjang */
+    .cart-item{
+        border-bottom:1px solid #333;padding:8px 0;
+        display:flex;justify-content:space-between;
+    }
+    .remove{color:red;cursor:pointer;}
+
+    /* tombol umum */
+    button{
+        width:100%;padding:10px;margin-top:8px;
+        border-radius:8px;border:none;
+        background:#1e40af;color:white;
+        font-size:15px;cursor:pointer;transition:0.15s;
+    }
+    button:hover{transform:scale(1.03);}
+    button:active{transform:scale(0.97);}
+    .back{background:#333;}
+
+    .social a{
+        color:#3b82f6;text-decoration:none;margin:0 5px;
+        transition:0.2s;display:inline-block;
+    }
+    .social a:hover{transform:scale(1.1);}
+</style>
+</head>
+<body>
+
+<header>
+    <div>FinSpecialisT</div>
+    <div onclick="showPage('cart')" style="cursor:pointer;">🛒</div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <img src="logo.jpg" class="logo">
+    <h3 style="text-align:center;margin-bottom:15px;">FinSpecialisT • Ikan Hias Berkualitas</h3>
+
+    <div class="home-grid">
+        <button class="menu-btn" onclick="showPage('molly')">Molly</button>
+        <button class="menu-btn" onclick="showPage('guppy')">Guppy</button>
+        <button class="menu-btn" onclick="showPage('cupang')">Cupang</button>
+
+        <button class="menu-btn" onclick="showPage('ikanlain')">Ikan Lain</button>
+        <button class="menu-btn" onclick="showPage('perlengkapan')">Perlengkapan</button>
+        <button class="menu-btn" onclick="showPage('stiker')">Sticker</button>
+
+        <button class="menu-btn" onclick="showPage('bantuan')">Bantuan</button>
+    </div>
+
+    <div class="social" style="text-align:center;margin-top:20px;">
+        <a href="https://wa.me/6285646746618">WA</a>
+        <a href="https://instagram.com/fin_specialist">IG</a>
+        <a href="https://tiktok.com/@finspecialist">TikTok</a>
+        <a href="https://facebook.com/share/17ajq3N4DV/">FB</a>
+    </div>
+</div>
+
+<!-- PRODUK PAGES -->
+<div id="molly" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2 style="text-align:center;">Molly</h2>
+    <div class="grid" id="mollyGrid"
+        style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+</div>
+
+<div id="guppy" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2 style="text-align:center;">Guppy</h2>
+    <div class="grid" id="guppyGrid"
+        style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+</div>
+
+<div id="cupang" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2 style="text-align:center;">Cupang</h2>
+    <div class="grid" id="cupangGrid"
+        style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+</div>
+
+<div id="ikanlain" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2 style="text-align:center;">Ikan Lain</h2>
+    <div class="grid" id="ikanlainGrid"
+        style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+</div>
+
+<div id="perlengkapan" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2 style="text-align:center;">Perlengkapan</h2>
+    <div class="grid" id="perlengkapanGrid"
+        style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+</div>
+
+<!-- STIKER -->
+<div id="stiker" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2 style="text-align:center;">Sticker Collector</h2>
+    <div class="grid" id="stikerGrid"
+        style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+</div>
+
+<!-- BANTUAN -->
+<div id="bantuan" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2>Bantuan</h2>
+    <p>Silakan hubungi WhatsApp untuk konsultasi & pemesanan.</p>
+</div>
+
+<!-- KERANJANG -->
+<div id="cart" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali</button>
+    <h2>Keranjang</h2>
+    <div id="cartList"></div>
+    <h3>Total: Rp <span id="cartTotal">0</span></h3>
+    <button onclick="checkoutWA()">Checkout via WhatsApp</button>
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* ------------------ DATA PRODUK ------------------ */
+const data = {
+    molly:[{nama:"Molly Gold",img:"ikan1.jpg",remaja:1000,dewasa:20000}],
+    guppy:[{nama:"Guppy Japan Blue",img:"g1.jpg",remaja:2000,dewasa:10000}],
+    cupang:[{nama:"Cupang Halfmoon",img:"c1.jpg",remaja:5000,dewasa:15000}],
+    ikanlain:[{nama:"Platy Red",img:"p1.jpg",remaja:1500,dewasa:8000}],
+    perlengkapan:[{nama:"Garam 250gr",img:"garam.jpg",remaja:10000,dewasa:10000}],
+    stiker:[
+        {nama:"Seri A",img:"st1.jpg"},
+        {nama:"Seri B",img:"st2.jpg"},
+        {nama:"Seri C",img:"st3.jpg"}
+    ]
+};
+
+/* ------------------ RENDER PRODUK ------------------ */
+function render(list, id, harga=true){
+    const box = document.getElementById(id);
+    box.innerHTML = "";
+
+    list.forEach(p=>{
+        let html = `
+        <div class="item">
+            <img src="${p.img}">
+            <h4>${p.nama}</h4>
+        `;
+
+        if(harga){
+            html += `
+                <select id="opt-${p.nama}">
+                    <option value="${p.remaja}">Remaja - Rp ${p.remaja}</option>
+                    <option value="${p.dewasa}">Dewasa - Rp ${p.dewasa}</option>
+                </select>
+                <button onclick="addCart('${p.nama}','${p.img}')">Tambah</button>
+            `;
+        } else {
+            html += `<p>Sticker Koleksi</p>`;
+        }
+
+        html += `</div>`;
+        box.innerHTML += html;
+    });
+}
+
+render(data.molly,"mollyGrid");
+render(data.guppy,"guppyGrid");
+render(data.cupang,"cupangGrid");
+render(data.ikanlain,"ikanlainGrid");
+render(data.perlengkapan,"perlengkapanGrid");
+render(data.stiker,"stikerGrid",false);
+
+/* ------------------ KERANJANG ------------------ */
+let cart = [];
+
+function addCart(nama,img){
+    let harga = Number(document.getElementById("opt-"+nama).value);
+    cart.push({nama,harga});
+    updateCart();
+    alert("Ditambahkan!");
+}
+
+function updateCart(){
+    let total = 0;
+    let html = "";
+
+    cart.forEach((c,i)=>{
+        total += c.harga;
+        html += `
+            <div class="cart-item">
+                ${c.nama} - Rp ${c.harga}
+                <span class="remove" onclick="removeCart(${i})">hapus</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("cartList").innerHTML = html;
+    document.getElementById("cartTotal").innerText = total;
+}
+
+function removeCart(i){
+    cart.splice(i,1);
+    updateCart();
+}
+
+function checkoutWA(){
+    if(cart.length === 0){ alert("Keranjang kosong"); return; }
+
+    let msg = "Halo, saya ingin membeli:%0A";
+    cart.forEach(c=> msg += `- ${c.nama} (Rp ${c.harga})%0A`);
+    msg += `%0ATotal: Rp ${document.getElementById("cartTotal").innerText}`;
+
+    window.open("https://wa.me/6285646746618?text="+msg);
+}
+</script>
+
+</body>
+      </html>
+      
